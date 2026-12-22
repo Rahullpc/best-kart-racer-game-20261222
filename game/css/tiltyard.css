@@ -1,0 +1,209 @@
+/* TILTYARD — Warm Editorial: cream paper, big Georgia serif,
+   terracotta and brass, a racing gazette masthead, hairline rules. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e9dcc0;
+  color: #2b1d12;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  padding: 14px 20px 10px;
+  background: #f6ecd7;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Masthead, newspaper style */
+#masthead {
+  display: grid;
+  grid-template-columns: 210px 1fr 210px;
+  align-items: end;
+  border-bottom: 3px double #2b1d12;
+  padding-bottom: 6px;
+}
+.mast-side { font-size: 12.5px; line-height: 1.45; font-style: italic; }
+.mast-side.right { text-align: right; }
+.mast-centre { text-align: center; }
+.mast-centre h1 {
+  margin: 0;
+  font-size: 46px;
+  letter-spacing: 0.14em;
+  line-height: 0.95;
+  font-weight: 700;
+}
+.tagline { margin: 3px 0 0; font-size: 15.5px; font-style: italic; color: #b5441c; }
+
+#layout {
+  display: grid;
+  grid-template-columns: 936px 288px;
+  gap: 16px;
+  margin-top: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+#board-wrap { position: relative; }
+#board {
+  width: 936px;
+  height: 618px;
+  display: block;
+  border: 2px solid #2b1d12;
+  border-radius: 10px;
+  background: #f6ecd7;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(246, 236, 215, 0.82);
+  border-radius: 10px;
+}
+#overlay.show { display: flex; }
+.panel {
+  background: #fdf6e3;
+  border: 2px solid #2b1d12;
+  border-radius: 8px;
+  box-shadow: 6px 8px 0 rgba(43, 29, 18, 0.25);
+  padding: 22px 30px;
+  max-width: 760px;
+  text-align: center;
+}
+.panel h2 { margin: 0 0 4px; font-size: 34px; letter-spacing: 0.06em; }
+.panel .lede { font-style: italic; color: #b5441c; margin: 0 0 14px; font-size: 16px; }
+.panel p { font-size: 15px; line-height: 1.5; }
+
+.cup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; text-align: left; }
+.cup-card {
+  border: 1.5px solid #2b1d12;
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: #f6ecd7;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}
+.cup-card:hover, .cup-card.chosen { background: #f0dfba; outline: 2px solid #b5441c; }
+.cup-card strong { font-size: 18px; display: block; }
+.cup-card span { font-size: 13.5px; font-style: italic; }
+
+.cta {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: #b5441c;
+  color: #fdf6e3;
+  border: 2px solid #2b1d12;
+  border-radius: 6px;
+  padding: 12px 34px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(43, 29, 18, 0.35);
+}
+.cta:hover { background: #9c3a16; }
+
+.podium-table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 10px 0 16px; }
+.podium-table th, .podium-table td { padding: 5px 10px; border-bottom: 1px solid rgba(43, 29, 18, 0.3); text-align: left; }
+.podium-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+.podium-table tr.you td { background: #f0dfba; font-weight: 700; }
+.swatch { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #2b1d12; border-radius: 3px; margin-right: 8px; vertical-align: -2px; }
+
+/* Right rail */
+#rail { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.rail-block {
+  border: 1.5px solid #2b1d12;
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: #fdf6e3;
+}
+.rail-block h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(43, 29, 18, 0.35);
+  padding-bottom: 4px;
+}
+.scoreboard { display: grid; grid-template-columns: 1fr 1fr 1.25fr; text-align: center; padding: 8px 6px; }
+.score-label { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-style: italic; }
+.scoreboard strong { font-size: 24px; line-height: 1.1; }
+
+#tilt-gauge {
+  position: relative;
+  height: 28px;
+  border: 1.5px solid #2b1d12;
+  border-radius: 17px;
+  background: linear-gradient(90deg, #33526e 0%, #f6ecd7 50%, #b5441c 100%);
+  overflow: hidden;
+}
+#tilt-centre { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #2b1d12; }
+#tilt-needle {
+  position: absolute;
+  top: 3px; bottom: 3px;
+  width: 12px;
+  border-radius: 6px;
+  background: #2b1d12;
+  left: calc(50% - 6px);
+}
+#tilt-read { margin: 6px 0 0; font-size: 14px; font-style: italic; text-align: center; }
+
+#item-held { display: flex; gap: 12px; align-items: center; }
+#item-glyph {
+  font-size: 30px;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 2px solid #2b1d12;
+  border-radius: 8px;
+  background: #c99a2c;
+  flex: none;
+}
+#item-name { font-size: 18px; }
+#item-blurb { margin: 2px 0 0; font-size: 13.5px; font-style: italic; line-height: 1.35; }
+#use-item, .rail-buttons button {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 12.5px;
+  background: #f6ecd7;
+  border: 1.5px solid #2b1d12;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+  color: inherit;
+}
+#use-item { width: 100%; margin-top: 8px; background: #b5441c; color: #fdf6e3; }
+#use-item:hover, .rail-buttons button:hover { filter: brightness(1.07); }
+
+#standings { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+#standings li { display: flex; align-items: center; gap: 7px; padding: 1.5px 4px; border-radius: 4px; }
+#standings li.you { background: #f0dfba; font-weight: 700; }
+#standings .place { width: 22px; font-weight: 700; }
+#standings .lap-note { margin-left: auto; font-size: 12.5px; font-style: italic; }
+
+#controls { margin: 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.42; }
+#controls b { font-variant: small-caps; letter-spacing: 0.04em; }
+.rail-buttons { display: flex; gap: 6px; margin-top: 8px; }
+.rail-buttons button { flex: 1; padding: 6px 2px; font-size: 11px; }
+
+#colophon {
+  display: flex;
+  justify-content: space-between;
+  border-top: 3px double #2b1d12;
+  margin-top: 6px;
+  padding-top: 5px;
+  font-size: 13.5px;
+}
+#race-line { font-weight: 700; letter-spacing: 0.05em; }
+.colophon-note { font-style: italic; }
