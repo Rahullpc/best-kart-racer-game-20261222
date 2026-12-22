@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TILTYARD — steer and the whole circuit tips</title>
+<link rel="stylesheet" href="css/tiltyard.css">
+</head>
+<body>
+<main id="stage">
+  <header id="masthead">
+    <div class="mast-side">Vol. I · No. 8<br>Eight karts, one table</div>
+    <div class="mast-centre">
+      <h1>TILTYARD</h1>
+      <p class="tagline">Steer — and the whole circuit tips, sliding every kart and loose item downhill.</p>
+    </div>
+    <div class="mast-side right">The Tiltyard Gazette<br>6 tilt-tracks · 12 items · 4 cups</div>
+  </header>
+
+  <section id="layout">
+    <div id="board-wrap">
+      <canvas id="board" width="960" height="640"></canvas>
+      <div id="overlay"></div>
+    </div>
+
+    <aside id="rail">
+      <div class="rail-block scoreboard">
+        <div class="score-cell"><span class="score-label">Lap</span><strong id="hud-lap">1/3</strong></div>
+        <div class="score-cell"><span class="score-label">Position</span><strong id="hud-pos">8/8</strong></div>
+        <div class="score-cell"><span class="score-label">Time</span><strong id="hud-time">0:00.0</strong></div>
+      </div>
+
+      <div class="rail-block" id="tilt-block">
+        <h2>Tilt gauge</h2>
+        <div id="tilt-gauge"><div id="tilt-needle"></div><div id="tilt-centre"></div></div>
+        <p id="tilt-read">Level table. Steer to tip it.</p>
+      </div>
+
+      <div class="rail-block" id="item-block">
+        <h2>Item in hand</h2>
+        <div id="item-held"><span id="item-glyph">?</span><div><strong id="item-name">Nothing yet</strong><p id="item-blurb">Drive through a brass item box.</p></div></div>
+        <button id="use-item" type="button">Use item · Space</button>
+      </div>
+
+      <div class="rail-block" id="standings-block">
+        <h2>Running order</h2>
+        <ol id="standings"></ol>
+      </div>
+
+      <div class="rail-block" id="controls-block">
+        <h2>How to drive the table</h2>
+        <ul id="controls"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <footer id="colophon">
+    <span id="race-line">Gazette Oval · Morning Cup · 3 laps</span>
+    <span class="colophon-note">An original tilt-table kart racer. No network, no assets — drawn and sounded in code.</span>
+  </footer>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
